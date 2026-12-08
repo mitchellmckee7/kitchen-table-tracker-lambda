@@ -8,19 +8,15 @@ async function dbOps(metagameId) {
     user: process.env.DBUserName,
     password: process.env.DBPassword,
     database: process.env.DBName,
-    ssl: {
-      rejectUnauthorized: false
-    }
+    ssl: { rejectUnauthorized: false }
   };
 
   const client = new Client(connectionConfig);
   await client.connect();
 
   try {
-
     const res = await client.query('SELECT * FROM games WHERE metagame=$1::int', [metagameId]);
-    
-    return res.rows
+    return res.rows;
   } finally {
     await client.end();
   }
@@ -34,7 +30,7 @@ export const handler = async (event) => {
   };
 
   try {
-    const rawId = event.pathParameters?.metagameId;
+    const rawId = event.queryStringParameters?.metagameId;
     const metagameId = Number(rawId);
 
     if (!rawId || Number.isNaN(metagameId)) {
@@ -48,7 +44,7 @@ export const handler = async (event) => {
     const rows = await dbOps(metagameId);
 
     return {
-      statusCode: rows ? 200 : 404,
+      statusCode: 200,
       headers,
       body: JSON.stringify(rows)
     };
