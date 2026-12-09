@@ -1,7 +1,7 @@
 import pg from 'pg';
 const { Client } = pg;
 
-async function dbOps(gameData) {
+async function createGame(gameData) {
   const connectionConfig = {
     host: process.env.ProxyHostName,
     port: Number(process.env.Port) || 5432,

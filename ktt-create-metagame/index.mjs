@@ -1,7 +1,7 @@
 import pg from 'pg';
 const { Client } = pg;
 
-async function createMetagameInDb(name) {
+async function createMetagame(name) {
   const connectionConfig = {
     host: process.env.ProxyHostName,
     port: Number(process.env.Port) || 5432,

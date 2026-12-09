@@ -8,7 +8,7 @@ const headers = {
   "Access-Control-Allow-Methods": "DELETE,OPTIONS"
 };
 
-async function dbOps(metagameId) {
+async function deletedMetagame(metagameId) {
   const connectionConfig = {
     host: process.env.ProxyHostName,
     port: Number(process.env.Port) || 5432,
@@ -48,7 +48,7 @@ export const handler = async (event) => {
       };
     }
 
-    const rows = await dbOps(metagameId);
+    const rows = await deletedMetagame(metagameId);
 
     // 3. Return 404 if no metagame matched the given ID
     if (rows.length === 0) {

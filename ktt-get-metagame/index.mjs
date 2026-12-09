@@ -1,7 +1,7 @@
 import pg from 'pg';
 const { Client } = pg;
 
-async function findMetagameInDb(name) {
+async function getMetagame(metagameId) {
   const connectionConfig = {
     host: process.env.ProxyHostName,
     port: Number(process.env.Port) || 5432,
@@ -15,7 +15,7 @@ async function findMetagameInDb(name) {
   await client.connect();
 
   try {
-    const res = await client.query('SELECT * FROM metagames WHERE name=$1::varchar', [name]);
+    const res = await client.query('SELECT * FROM metagames WHERE id=$1::int', [metagameId]);
     return res.rows[0];
   } finally {
     await client.end();
@@ -46,7 +46,7 @@ export const handler = async (event) => {
       };
     }
 
-    const result = await findMetagameInDb(name);
+    const result = await getMetagame(name);
 
     if (!result) {
       return {

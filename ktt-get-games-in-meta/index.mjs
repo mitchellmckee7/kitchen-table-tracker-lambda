@@ -1,7 +1,7 @@
 import pg from 'pg';
 const { Client } = pg;
 
-async function dbOps(metagameId) {
+async function getAllGamesInMeta(metagameId) {
   const connectionConfig = {
     host: process.env.ProxyHostName,
     port: Number(process.env.Port) || 5432,
@@ -41,7 +41,7 @@ export const handler = async (event) => {
       };
     }
 
-    const rows = await dbOps(metagameId);
+    const rows = await getAllGamesInMeta(metagameId);
 
     return {
       statusCode: 200,
