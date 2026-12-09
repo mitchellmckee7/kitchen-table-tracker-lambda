@@ -72,7 +72,7 @@ export const handler = async (event) => {
       };
     }
 
-    const rows = await dbOps(body);
+    const rows = await createGame(body);
 
     return {
       statusCode: 200,
