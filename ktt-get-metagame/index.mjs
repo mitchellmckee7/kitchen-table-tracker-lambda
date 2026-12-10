@@ -36,23 +36,24 @@ export const handler = async (event) => {
   }
 
   try {
-    const name = event.queryStringParameters?.name?.trim();
+    const metagameId = event.pathParameters?.metagameId;
 
-    if (!name) {
+
+    if (!metagameId) {
       return {
         statusCode: 400,
         headers,
-        body: JSON.stringify({ error: "Missing or empty 'name' query string parameter" })
+        body: JSON.stringify({ error: "Missing or empty 'metagameId' integer parameter" })
       };
     }
 
-    const result = await getMetagame(name);
+    const result = await getMetagame(metagameId);
 
     if (!result) {
       return {
         statusCode: 404,
         headers,
-        body: JSON.stringify({ error: `Metagame '${name}' not found` })
+        body: JSON.stringify({ error: `Metagame '${metagameId}' not found` })
       };
     }
 
